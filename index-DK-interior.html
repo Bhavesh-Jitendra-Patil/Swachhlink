@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <base href="./">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f4f1eb">
+  <title>DK ASSOCIATES & INTERIOR | Interior Design Studio, Jalgaon</title>
+  <meta name="description" content="DK Associates & Interior creates thoughtful residential and commercial interiors in Jalgaon, Maharashtra.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root{--paper:#f4f1eb;--ink:#252821;--muted:#77786f;--olive:#737b5b;--line:#d9d5ca;--white:#fffefa;--serif:"Playfair Display",Georgia,serif;--sans:"DM Sans",Arial,sans-serif}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;-webkit-font-smoothing:antialiased}
+    a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}.wrap{width:min(1160px,calc(100% - 48px));margin:auto}
+    .topbar{height:92px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30;background:rgba(244,241,235,.94);backdrop-filter:blur(14px);transition:box-shadow .3s,border-color .3s}
+    .brand{font-size:clamp(18px,2vw,25px);letter-spacing:.12em;font-weight:700;line-height:1.12}.brand span{display:block;font-size:10px;letter-spacing:.25em;color:var(--muted);font-weight:500;margin-top:7px}
+    nav{display:flex;gap:30px;font-size:13px;color:#5e6057}nav a{position:relative;padding:10px 0;transition:color .25s}nav a::after{content:'';position:absolute;left:0;right:100%;bottom:2px;height:2px;background:var(--olive);transition:right .3s}nav a:hover,nav a.active{color:var(--olive)}nav a:hover::after,nav a.active::after{right:0}.topbar.scrolled{box-shadow:0 10px 28px #25282112;border-color:transparent}.menu-toggle{display:none;background:transparent;border:1px solid var(--line);width:42px;height:42px;color:var(--ink);cursor:pointer;font-size:20px;align-items:center;justify-content:center}.scroll-progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--olive);z-index:60;transition:width .08s linear}
+    .nav-cta,.button{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--ink);color:white;padding:14px 20px;border:1px solid var(--ink);font-size:11px;letter-spacing:.08em;text-transform:uppercase;transition:transform .3s,background .3s,box-shadow .3s}
+    .nav-cta:hover,.button:hover{background:var(--olive);border-color:var(--olive);transform:translateY(-3px);box-shadow:0 12px 24px #25282120}
+    .hero{padding:76px 0 84px;display:grid;grid-template-columns:.92fr 1.08fr;gap:54px;align-items:center}
+    .eyebrow{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--olive);font-weight:700}
+    h1,h2,h3,p{margin-top:0}h1{font:500 clamp(48px,6vw,78px)/1.05 var(--serif);letter-spacing:-.04em;margin:22px 0 24px;max-width:540px}
+    h1 em{font-weight:400;color:var(--olive)}.hero-copy{font-size:14px;line-height:1.9;color:var(--muted);max-width:410px;margin-bottom:30px}
+    .hero-actions{display:flex;align-items:center;gap:24px}.text-link{font-size:11px;text-transform:uppercase;letter-spacing:.12em;border-bottom:1px solid var(--olive);padding-bottom:6px}
+    .hero-visual{position:relative;perspective:1000px}.hero-photo{height:570px;width:100%;object-fit:cover;display:block;box-shadow:0 22px 50px #25282118;transform:rotateY(-3deg) rotateX(1deg);transition:transform .7s cubic-bezier(.2,.8,.2,1),box-shadow .7s}
+    .hero-visual:hover .hero-photo{transform:rotateY(0) rotateX(0) translateY(-7px);box-shadow:0 34px 60px #25282125}
+    .photo-note{position:absolute;bottom:22px;left:-28px;background:var(--white);padding:17px 22px;box-shadow:0 10px 30px #25282115;font:italic 15px var(--serif)}
+    .vertical-note{position:absolute;right:-29px;top:30px;writing-mode:vertical-rl;font-size:9px;letter-spacing:.2em;color:var(--muted)}
+    .intro-strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:22px 0;display:flex;justify-content:space-between;gap:20px;color:var(--muted);font-size:10px;letter-spacing:.17em;text-transform:uppercase}
+    section{padding:105px 0}.section-head{display:flex;align-items:end;justify-content:space-between;gap:30px;margin-bottom:38px}.section-head h2{font:500 clamp(34px,4vw,52px)/1.12 var(--serif);letter-spacing:-.03em;margin:12px 0 0}.section-head p{max-width:330px;color:var(--muted);font-size:12px;line-height:1.8;margin:0}
+    .projects{display:grid;grid-template-columns:1.08fr .92fr;gap:22px}.project{position:relative;overflow:hidden;background:#ddd}.project img{width:100%;height:100%;min-height:320px;object-fit:cover;display:block;transition:transform .8s cubic-bezier(.2,.8,.2,1),filter .5s}.project:hover img{transform:scale(1.045);filter:saturate(.9)}
+    .project.tall{grid-row:span 2}.project.tall img{min-height:680px}.project-caption{position:absolute;left:18px;right:18px;bottom:18px;background:#f4f1ebed;padding:15px 18px;display:flex;justify-content:space-between;align-items:center;backdrop-filter:blur(8px)}
+    .project-caption strong{font:500 18px var(--serif)}.project-caption span{font-size:9px;color:var(--muted);letter-spacing:.13em;text-transform:uppercase}
+    .services{background:#e9e6dd}.service-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:#d3d0c6;border:1px solid #d3d0c6;margin-top:42px}
+    .service{background:#e9e6dd;padding:32px 28px;min-height:220px;transition:background .3s,transform .3s}.service:hover{background:var(--white);transform:translateY(-5px)}
+    .service .num{font:italic 14px var(--serif);color:var(--olive)}.service h3{font:500 23px var(--serif);margin:25px 0 12px}.service p{font-size:12px;line-height:1.8;color:var(--muted);margin:0}
+    .about{display:grid;grid-template-columns:1fr 1fr;gap:75px;align-items:center}.about-image{height:510px;width:100%;object-fit:cover;box-shadow:18px 18px 0 #e5e0d5;transition:transform .6s}.about-image:hover{transform:translateY(-6px) rotate(-1deg)}
+    .about-copy h2{font:500 clamp(38px,4vw,54px)/1.12 var(--serif);letter-spacing:-.03em;margin:15px 0 22px}.about-copy p{font-size:13px;line-height:2;color:var(--muted);max-width:470px}
+    .stats{display:flex;gap:42px;margin-top:34px;padding-top:25px;border-top:1px solid var(--line)}.stat strong{display:block;font:500 30px var(--serif)}.stat span{font-size:9px;letter-spacing:.13em;color:var(--muted);text-transform:uppercase}
+    .quote{background:#737b5b;color:#f7f4ed;text-align:center;padding:78px 24px}.quote p{font:italic clamp(25px,3vw,38px)/1.45 var(--serif);max-width:800px;margin:0 auto 20px}.quote span{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:#e0e2d5}
+    .contact{display:grid;grid-template-columns:.8fr 1.2fr;gap:70px;align-items:start}.contact-copy h2{font:500 clamp(38px,4vw,54px)/1.1 var(--serif);margin:14px 0 18px}.contact-copy p{font-size:13px;line-height:1.9;color:var(--muted);max-width:350px}.contact-detail{margin-top:30px;font-size:12px;line-height:2.2}.contact-detail span{display:block;color:var(--muted);font-size:9px;text-transform:uppercase;letter-spacing:.15em}
+    form{display:grid;grid-template-columns:1fr 1fr;gap:18px 16px;background:var(--white);padding:34px;box-shadow:0 15px 40px #2528210d}.field{display:flex;flex-direction:column;gap:8px}.field.full{grid-column:1/-1}.field label{font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:#65675e}.field input,.field select,.field textarea{border:0;border-bottom:1px solid var(--line);background:transparent;padding:12px 2px;outline:none;color:var(--ink);font-size:12px;border-radius:0}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--olive)}.field textarea{resize:vertical;min-height:85px}.form-submit{grid-column:1/-1;justify-self:start;cursor:pointer;margin-top:8px}
+    footer{padding:27px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:10px}.footer-brand{font-weight:700;letter-spacing:.16em;color:var(--ink)}
+    .whatsapp-float{position:fixed;right:24px;bottom:24px;z-index:20;width:58px;height:58px;border-radius:50%;background:#267b51;color:white;display:grid;place-items:center;box-shadow:0 10px 28px #173e2a44;transition:transform .25s,box-shadow .25s}.whatsapp-float:hover{transform:translateY(-6px) scale(1.06);box-shadow:0 16px 32px #173e2a55}.whatsapp-float svg{width:26px;height:26px;fill:currentColor}
+    .reveal{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease}.reveal.visible{opacity:1;transform:translateY(0)}
+
+    .skip-link{position:absolute;left:12px;top:-60px;z-index:100;background:var(--ink);color:#fff;padding:12px 16px}
+    .skip-link:focus{top:12px}
+    :focus-visible{outline:3px solid #737b5b;outline-offset:4px}
+    .legal-section{padding:76px 0;border-top:1px solid var(--line)}
+    .legal-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+    .legal-card{background:var(--white);padding:25px;border:1px solid var(--line)}
+    .legal-card h3{font:500 23px var(--serif);margin:0 0 12px}
+    .legal-card p,.legal-card li{font-size:14px;line-height:1.8;color:var(--muted)}
+    .legal-card ul{padding-left:20px}
+    .location-panel{display:grid;grid-template-columns:.8fr 1.2fr;gap:30px;align-items:stretch;margin-top:32px}
+    .location-info{background:#e9e6dd;padding:28px}
+    .location-info p{font-size:14px;line-height:1.8;color:var(--muted)}
+    .map-frame{min-height:330px;background:#e5e0d5;display:grid;place-items:center;padding:28px;text-align:center}
+    .map-frame iframe{width:100%;height:330px;border:0}
+    .map-placeholder p{font-size:13px;color:var(--muted);line-height:1.7}
+    .consent-row{grid-column:1/-1;display:flex;gap:11px;align-items:flex-start;font-size:12px;line-height:1.6;color:var(--muted)}
+    .consent-row input{margin-top:3px;accent-color:var(--olive);width:17px;height:17px;flex:0 0 auto}
+    .cookie-banner{position:fixed;left:20px;right:20px;bottom:20px;z-index:80;max-width:920px;margin:auto;background:var(--white);border:1px solid var(--line);box-shadow:0 16px 50px #25282125;padding:22px;display:none;gap:18px;align-items:center;justify-content:space-between}
+    .cookie-banner.show{display:flex}
+    .cookie-banner p{font-size:13px;line-height:1.6;color:var(--muted);margin:5px 0 0}
+    .cookie-actions{display:flex;gap:9px;flex-wrap:wrap}
+    .cookie-actions button,.cookie-settings{border:1px solid var(--ink);background:transparent;padding:11px 14px;font-size:10px;letter-spacing:.07em;text-transform:uppercase;cursor:pointer}
+    .cookie-actions .accept{background:var(--ink);color:white}
+    .cookie-settings{border:0;text-decoration:underline;padding-left:0}
+    .cookie-preferences{position:fixed;inset:0;z-index:90;background:#16181288;display:none;place-items:center;padding:20px}
+    .cookie-preferences.show{display:grid}
+    .preferences-card{width:min(480px,100%);background:var(--white);padding:28px}
+    .preferences-card h3{font:500 27px var(--serif);margin:0 0 12px}
+    .preferences-card p{font-size:13px;line-height:1.7;color:var(--muted)}
+    .pref-line{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-top:1px solid var(--line);font-size:13px}
+    .pref-line input{width:18px;height:18px;accent-color:var(--olive)}
+    .legal-updated{font-size:11px;color:var(--muted);margin-top:16px}
+    @media(max-width:800px){.location-panel{grid-template-columns:1fr}.legal-grid{grid-template-columns:1fr}.cookie-banner{align-items:flex-start;flex-direction:column}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+    @media(max-width:800px){.topbar{height:78px}nav{display:none;position:absolute;top:100%;left:0;right:0;padding:18px 24px 22px;background:var(--paper);border-bottom:1px solid var(--line);flex-direction:column;gap:8px;box-shadow:0 14px 24px #25282112}nav.open{display:flex}.menu-toggle{display:flex}.hero{grid-template-columns:1fr;gap:35px;padding:55px 0}.hero-visual{margin:0 12px}.hero-photo{height:440px}.photo-note{left:-12px}.vertical-note{right:-16px}.intro-strip{flex-wrap:wrap;line-height:1.7}.projects{grid-template-columns:1fr 1fr}.project.tall{grid-row:auto;grid-column:1/-1}.project.tall img{min-height:440px}.project img{min-height:260px}.about,.contact{grid-template-columns:1fr;gap:45px}.about-image{height:420px}.service-grid{grid-template-columns:1fr}.section-head{display:block}.section-head p{margin-top:18px}}
+    @media(max-width:520px){.wrap{width:min(100% - 32px,1160px)}.topbar{height:72px}.nav-cta{padding:10px 11px;font-size:9px}.brand{font-size:16px}.brand span{font-size:8px}.hero-photo{height:360px}section{padding:72px 0}.projects{grid-template-columns:1fr}.project.tall{grid-column:auto}.project.tall img,.project img{min-height:320px}.about-image{height:350px}.stats{gap:24px}.stat strong{font-size:25px}form{padding:23px 18px;grid-template-columns:1fr}.field.full,.form-submit{grid-column:auto}.quote{padding:60px 22px}footer{gap:15px;flex-wrap:wrap}}
+  
+
+    .site-footer{background:#243244;color:#f4f1eb;margin-top:0}
+    .back-top{display:block;text-align:center;padding:15px;border-bottom:1px solid #ffffff20;color:#e5e9ef;font-size:13px}
+    .footer-columns{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:34px;padding:52px 0}
+    .footer-columns h3{font:600 15px var(--sans);margin:0 0 17px;color:#fff}
+    .footer-columns a{display:block;color:#d5dce5;font-size:13px;line-height:1.7;margin:9px 0;transition:color .2s}
+    .footer-columns a:hover{color:#fff;text-decoration:underline}
+    .footer-bottom{border-top:1px solid #ffffff20;padding:22px 0;display:flex;justify-content:space-between;align-items:center;gap:20px;color:#d5dce5;font-size:11px}
+    .footer-bottom .footer-brand{color:#fff}
+    .footer-bottom-links{display:flex;gap:14px;flex-wrap:wrap}
+    .footer-bottom a{color:#d5dce5}
+    .footer-bottom a:hover{color:#fff;text-decoration:underline}
+    .policy-main{padding:76px 0 90px;min-height:65vh}
+    .policy-kicker{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--olive);font-weight:700}
+    .policy-main h1{font:500 clamp(42px,5vw,64px)/1.1 var(--serif);margin:15px 0 20px;max-width:850px}
+    .policy-intro{max-width:760px;font-size:16px;line-height:1.9;color:var(--muted);margin-bottom:42px}
+    .policy-content{max-width:820px}
+    .policy-content h2{font:500 27px var(--serif);margin:34px 0 12px}
+    .policy-content p,.policy-content li{font-size:15px;line-height:1.9;color:#65675e}
+    .policy-content ul{padding-left:22px}
+    .policy-note{padding:18px 20px;background:#e9e6dd;border-left:3px solid var(--olive);font-size:13px;line-height:1.8;color:#5f6257;margin-top:34px}
+    @media(max-width:800px){.footer-columns{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}.footer-bottom{align-items:flex-start;flex-direction:column}}
+    @media(max-width:480px){.footer-columns{grid-template-columns:1fr 1fr;gap:24px 16px}.footer-columns h3{font-size:13px}.footer-columns a{font-size:12px}.footer-bottom-links{gap:10px}}
+
+    :root{--paper:#f4f1eb;--ink:#252821;--muted:#77786f;--olive:#737b5b;--line:#d9d5ca;--white:#fffefa;--serif:"Playfair Display",Georgia,serif;--sans:"DM Sans",Arial,sans-serif}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;-webkit-font-smoothing:antialiased}
+    a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}.wrap{width:min(1160px,calc(100% - 48px));margin:auto}
+    .topbar{height:92px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30;background:rgba(244,241,235,.94);backdrop-filter:blur(14px);transition:box-shadow .3s,border-color .3s}
+    .brand{font-size:clamp(18px,2vw,25px);letter-spacing:.12em;font-weight:700;line-height:1.12}.brand span{display:block;font-size:10px;letter-spacing:.25em;color:var(--muted);font-weight:500;margin-top:7px}
+    nav{display:flex;gap:30px;font-size:13px;color:#5e6057}nav a{position:relative;padding:10px 0;transition:color .25s}nav a::after{content:'';position:absolute;left:0;right:100%;bottom:2px;height:2px;background:var(--olive);transition:right .3s}nav a:hover,nav a.active{color:var(--olive)}nav a:hover::after,nav a.active::after{right:0}.topbar.scrolled{box-shadow:0 10px 28px #25282112;border-color:transparent}.menu-toggle{display:none;background:transparent;border:1px solid var(--line);width:42px;height:42px;color:var(--ink);cursor:pointer;font-size:20px;align-items:center;justify-content:center}.scroll-progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--olive);z-index:60;transition:width .08s linear}
+    .nav-cta,.button{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--ink);color:white;padding:14px 20px;border:1px solid var(--ink);font-size:11px;letter-spacing:.08em;text-transform:uppercase;transition:transform .3s,background .3s,box-shadow .3s}
+    .nav-cta:hover,.button:hover{background:var(--olive);border-color:var(--olive);transform:translateY(-3px);box-shadow:0 12px 24px #25282120}
+    .hero{padding:76px 0 84px;display:grid;grid-template-columns:.92fr 1.08fr;gap:54px;align-items:center}
+    .eyebrow{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--olive);font-weight:700}
+    h1,h2,h3,p{margin-top:0}h1{font:500 clamp(48px,6vw,78px)/1.05 var(--serif);letter-spacing:-.04em;margin:22px 0 24px;max-width:540px}
+    h1 em{font-weight:400;color:var(--olive)}.hero-copy{font-size:14px;line-height:1.9;color:var(--muted);max-width:410px;margin-bottom:30px}
+    .hero-actions{display:flex;align-items:center;gap:24px}.text-link{font-size:11px;text-transform:uppercase;letter-spacing:.12em;border-bottom:1px solid var(--olive);padding-bottom:6px}
+    .hero-visual{position:relative;perspective:1000px}.hero-photo{height:570px;width:100%;object-fit:cover;display:block;box-shadow:0 22px 50px #25282118;transform:rotateY(-3deg) rotateX(1deg);transition:transform .7s cubic-bezier(.2,.8,.2,1),box-shadow .7s}
+    .hero-visual:hover .hero-photo{transform:rotateY(0) rotateX(0) translateY(-7px);box-shadow:0 34px 60px #25282125}
+    .photo-note{position:absolute;bottom:22px;left:-28px;background:var(--white);padding:17px 22px;box-shadow:0 10px 30px #25282115;font:italic 15px var(--serif)}
+    .vertical-note{position:absolute;right:-29px;top:30px;writing-mode:vertical-rl;font-size:9px;letter-spacing:.2em;color:var(--muted)}
+    .intro-strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:22px 0;display:flex;justify-content:space-between;gap:20px;color:var(--muted);font-size:10px;letter-spacing:.17em;text-transform:uppercase}
+    section{padding:105px 0}.section-head{display:flex;align-items:end;justify-content:space-between;gap:30px;margin-bottom:38px}.section-head h2{font:500 clamp(34px,4vw,52px)/1.12 var(--serif);letter-spacing:-.03em;margin:12px 0 0}.section-head p{max-width:330px;color:var(--muted);font-size:12px;line-height:1.8;margin:0}
+    .projects{display:grid;grid-template-columns:1.08fr .92fr;gap:22px}.project{position:relative;overflow:hidden;background:#ddd}.project img{width:100%;height:100%;min-height:320px;object-fit:cover;display:block;transition:transform .8s cubic-bezier(.2,.8,.2,1),filter .5s}.project:hover img{transform:scale(1.045);filter:saturate(.9)}
+    .project.tall{grid-row:span 2}.project.tall img{min-height:680px}.project-caption{position:absolute;left:18px;right:18px;bottom:18px;background:#f4f1ebed;padding:15px 18px;display:flex;justify-content:space-between;align-items:center;backdrop-filter:blur(8px)}
+    .project-caption strong{font:500 18px var(--serif)}.project-caption span{font-size:9px;color:var(--muted);letter-spacing:.13em;text-transform:uppercase}
+    .services{background:#e9e6dd}.service-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:#d3d0c6;border:1px solid #d3d0c6;margin-top:42px}
+    .service{background:#e9e6dd;padding:32px 28px;min-height:220px;transition:background .3s,transform .3s}.service:hover{background:var(--white);transform:translateY(-5px)}
+    .service .num{font:italic 14px var(--serif);color:var(--olive)}.service h3{font:500 23px var(--serif);margin:25px 0 12px}.service p{font-size:12px;line-height:1.8;color:var(--muted);margin:0}
+    .about{display:grid;grid-template-columns:1fr 1fr;gap:75px;align-items:center}.about-image{height:510px;width:100%;object-fit:cover;box-shadow:18px 18px 0 #e5e0d5;transition:transform .6s}.about-image:hover{transform:translateY(-6px) rotate(-1deg)}
+    .about-copy h2{font:500 clamp(38px,4vw,54px)/1.12 var(--serif);letter-spacing:-.03em;margin:15px 0 22px}.about-copy p{font-size:13px;line-height:2;color:var(--muted);max-width:470px}
+    .stats{display:flex;gap:42px;margin-top:34px;padding-top:25px;border-top:1px solid var(--line)}.stat strong{display:block;font:500 30px var(--serif)}.stat span{font-size:9px;letter-spacing:.13em;color:var(--muted);text-transform:uppercase}
+    .quote{background:#737b5b;color:#f7f4ed;text-align:center;padding:78px 24px}.quote p{font:italic clamp(25px,3vw,38px)/1.45 var(--serif);max-width:800px;margin:0 auto 20px}.quote span{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:#e0e2d5}
+    .contact{display:grid;grid-template-columns:.8fr 1.2fr;gap:70px;align-items:start}.contact-copy h2{font:500 clamp(38px,4vw,54px)/1.1 var(--serif);margin:14px 0 18px}.contact-copy p{font-size:13px;line-height:1.9;color:var(--muted);max-width:350px}.contact-detail{margin-top:30px;font-size:12px;line-height:2.2}.contact-detail span{display:block;color:var(--muted);font-size:9px;text-transform:uppercase;letter-spacing:.15em}
+    form{display:grid;grid-template-columns:1fr 1fr;gap:18px 16px;background:var(--white);padding:34px;box-shadow:0 15px 40px #2528210d}.field{display:flex;flex-direction:column;gap:8px}.field.full{grid-column:1/-1}.field label{font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:#65675e}.field input,.field select,.field textarea{border:0;border-bottom:1px solid var(--line);background:transparent;padding:12px 2px;outline:none;color:var(--ink);font-size:12px;border-radius:0}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--olive)}.field textarea{resize:vertical;min-height:85px}.form-submit{grid-column:1/-1;justify-self:start;cursor:pointer;margin-top:8px}
+    footer{padding:27px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:10px}.footer-brand{font-weight:700;letter-spacing:.16em;color:var(--ink)}
+    .whatsapp-float{position:fixed;right:24px;bottom:24px;z-index:20;width:58px;height:58px;border-radius:50%;background:#267b51;color:white;display:grid;place-items:center;box-shadow:0 10px 28px #173e2a44;transition:transform .25s,box-shadow .25s}.whatsapp-float:hover{transform:translateY(-6px) scale(1.06);box-shadow:0 16px 32px #173e2a55}.whatsapp-float svg{width:26px;height:26px;fill:currentColor}
+    .reveal{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease}.reveal.visible{opacity:1;transform:translateY(0)}
+
+    .skip-link{position:absolute;left:12px;top:-60px;z-index:100;background:var(--ink);color:#fff;padding:12px 16px}
+    .skip-link:focus{top:12px}
+    :focus-visible{outline:3px solid #737b5b;outline-offset:4px}
+    .legal-section{padding:76px 0;border-top:1px solid var(--line)}
+    .legal-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+    .legal-card{background:var(--white);padding:25px;border:1px solid var(--line)}
+    .legal-card h3{font:500 23px var(--serif);margin:0 0 12px}
+    .legal-card p,.legal-card li{font-size:14px;line-height:1.8;color:var(--muted)}
+    .legal-card ul{padding-left:20px}
+    .location-panel{display:grid;grid-template-columns:.8fr 1.2fr;gap:30px;align-items:stretch;margin-top:32px}
+    .location-info{background:#e9e6dd;padding:28px}
+    .location-info p{font-size:14px;line-height:1.8;color:var(--muted)}
+    .map-frame{min-height:330px;background:#e5e0d5;display:grid;place-items:center;padding:28px;text-align:center}
+    .map-frame iframe{width:100%;height:330px;border:0}
+    .map-placeholder p{font-size:13px;color:var(--muted);line-height:1.7}
+    .consent-row{grid-column:1/-1;display:flex;gap:11px;align-items:flex-start;font-size:12px;line-height:1.6;color:var(--muted)}
+    .consent-row input{margin-top:3px;accent-color:var(--olive);width:17px;height:17px;flex:0 0 auto}
+    .cookie-banner{position:fixed;left:20px;right:20px;bottom:20px;z-index:80;max-width:920px;margin:auto;background:var(--white);border:1px solid var(--line);box-shadow:0 16px 50px #25282125;padding:22px;display:none;gap:18px;align-items:center;justify-content:space-between}
+    .cookie-banner.show{display:flex}
+    .cookie-banner p{font-size:13px;line-height:1.6;color:var(--muted);margin:5px 0 0}
+    .cookie-actions{display:flex;gap:9px;flex-wrap:wrap}
+    .cookie-actions button,.cookie-settings{border:1px solid var(--ink);background:transparent;padding:11px 14px;font-size:10px;letter-spacing:.07em;text-transform:uppercase;cursor:pointer}
+    .cookie-actions .accept{background:var(--ink);color:white}
+    .cookie-settings{border:0;text-decoration:underline;padding-left:0}
+    .cookie-preferences{position:fixed;inset:0;z-index:90;background:#16181288;display:none;place-items:center;padding:20px}
+    .cookie-preferences.show{display:grid}
+    .preferences-card{width:min(480px,100%);background:var(--white);padding:28px}
+    .preferences-card h3{font:500 27px var(--serif);margin:0 0 12px}
+    .preferences-card p{font-size:13px;line-height:1.7;color:var(--muted)}
+    .pref-line{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-top:1px solid var(--line);font-size:13px}
+    .pref-line input{width:18px;height:18px;accent-color:var(--olive)}
+    .legal-updated{font-size:11px;color:var(--muted);margin-top:16px}
+    @media(max-width:800px){.location-panel{grid-template-columns:1fr}.legal-grid{grid-template-columns:1fr}.cookie-banner{align-items:flex-start;flex-direction:column}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+    @media(max-width:800px){.topbar{height:78px}nav{display:none;position:absolute;top:100%;left:0;right:0;padding:18px 24px 22px;background:var(--paper);border-bottom:1px solid var(--line);flex-direction:column;gap:8px;box-shadow:0 14px 24px #25282112}nav.open{display:flex}.menu-toggle{display:flex}.hero{grid-template-columns:1fr;gap:35px;padding:55px 0}.hero-visual{margin:0 12px}.hero-photo{height:440px}.photo-note{left:-12px}.vertical-note{right:-16px}.intro-strip{flex-wrap:wrap;line-height:1.7}.projects{grid-template-columns:1fr 1fr}.project.tall{grid-row:auto;grid-column:1/-1}.project.tall img{min-height:440px}.project img{min-height:260px}.about,.contact{grid-template-columns:1fr;gap:45px}.about-image{height:420px}.service-grid{grid-template-columns:1fr}.section-head{display:block}.section-head p{margin-top:18px}}
+    @media(max-width:520px){.wrap{width:min(100% - 32px,1160px)}.topbar{height:72px}.nav-cta{padding:10px 11px;font-size:9px}.brand{font-size:16px}.brand span{font-size:8px}.hero-photo{height:360px}section{padding:72px 0}.projects{grid-template-columns:1fr}.project.tall{grid-column:auto}.project.tall img,.project img{min-height:320px}.about-image{height:350px}.stats{gap:24px}.stat strong{font-size:25px}form{padding:23px 18px;grid-template-columns:1fr}.field.full,.form-submit{grid-column:auto}.quote{padding:60px 22px}footer{gap:15px;flex-wrap:wrap}}
+  
+    /* Responsive refinements for phones, tablets, laptops and wide screens */
+    html,body{width:100%;max-width:100%;overflow-x:clip}
+    body{min-width:320px}
+    img,svg,iframe,video{max-width:100%}
+    .wrap{width:min(1160px,calc(100% - 64px))}
+    .topbar{width:min(1160px,calc(100% - 64px));min-height:88px;height:auto;min-width:0;gap:24px;padding:15px 0}
+    .brand{display:block;max-width: min(440px,48vw);overflow-wrap:anywhere}
+    nav{gap:clamp(14px,2vw,30px);flex-wrap:wrap}
+    .hero,.about,.contact,.location-panel,.projects,.service-grid,.footer-columns{min-width:0}
+    .hero>* ,.about>* ,.contact>* ,.location-panel>* ,.projects>*{min-width:0}
+    .hero{gap:clamp(28px,5vw,60px)}
+    .hero-photo{max-width:100%;height:clamp(340px,48vw,570px)}
+    .photo-note{max-width:calc(100% - 16px)}
+    .vertical-note{right:0}
+    section{scroll-margin-top:100px}
+    .project img,.about-image{max-width:100%}
+    .project-caption{gap:12px;min-width:0}
+    .project-caption strong{overflow-wrap:anywhere}
+    form{min-width:0}
+    input,select,textarea{max-width:100%;min-width:0}
+    .form-status{grid-column:1/-1;padding:14px 16px;font-size:14px;line-height:1.6;border:1px solid transparent}
+    .form-status.success{background:#e8f2e9;color:#245b35;border-color:#b8d5bf}
+    .form-status.error{background:#fff0ed;color:#963b2e;border-color:#edc3bb}
+    .form-status[hidden]{display:none}
+    .consent-row{min-width:0;overflow-wrap:anywhere}
+    .consent-row a{ text-decoration:underline;text-underline-offset:3px}
+    .site-footer{width:100%;padding:0}
+    .footer-columns{padding:clamp(34px,5vw,58px) 0;gap:clamp(20px,3vw,40px)}
+    .footer-bottom{padding:24px 0;min-width:0;overflow-wrap:anywhere}
+    .footer-bottom-links{row-gap:12px}
+    .back-top{padding:17px 20px}
+    .cookie-banner{width:calc(100% - 32px);left:16px;right:16px;max-height:calc(100dvh - 32px);overflow:auto}
+    .cookie-actions button{min-height:42px}
+    .cookie-preferences{overflow:auto}
+    .preferences-card{max-height:calc(100dvh - 40px);overflow:auto}
+    a,button{touch-action:manipulation}
+    @media(max-width:900px){
+      .wrap,.topbar{width:calc(100% - 48px)}
+      .topbar{min-height:76px;padding:12px 0}
+      .brand{font-size:clamp(16px,2.6vw,22px);max-width:65%}
+      .hero{grid-template-columns:1fr;gap:34px;padding-top:48px}
+      .hero-visual{margin:0 14px}
+      .hero-photo{height:clamp(330px,65vw,520px)}
+      .about{gap:38px}
+      .contact{gap:36px}
+      .footer-columns{grid-template-columns:repeat(2,minmax(0,1fr))}
+    }
+    @media(max-width:600px){
+      .wrap,.topbar{width:calc(100% - 36px)}
+      .topbar{min-height:70px;padding:10px 0;gap:12px}
+      .brand{font-size:clamp(14px,4vw,18px);letter-spacing:.07em;max-width:calc(100% - 58px)}
+      .brand span{font-size:8px;letter-spacing:.16em;margin-top:5px}
+      .menu-toggle{flex:0 0 42px}
+      nav{left:-18px;right:-18px;padding:14px 22px 20px;gap:4px}
+      nav a{padding:12px 0;font-size:14px}
+      .hero{padding:38px 0 52px}
+      h1{font-size:clamp(42px,12vw,60px);overflow-wrap:normal}
+      .hero-copy{font-size:15px}
+      .hero-actions{gap:18px;flex-wrap:wrap}
+      .hero-visual{margin:0 5px}
+      .hero-photo{height:clamp(280px,88vw,410px);transform:none}
+      .photo-note{left:-5px;bottom:12px;padding:12px 15px;font-size:13px}
+      .vertical-note{display:none}
+      .intro-strip{gap:10px 18px;font-size:9px}
+      section{padding:60px 0}
+      .section-head{margin-bottom:28px}
+      .section-head h2{font-size:clamp(32px,9vw,43px)}
+      .section-head p{font-size:14px}
+      .projects{grid-template-columns:minmax(0,1fr);gap:14px}
+      .project.tall{grid-column:auto;grid-row:auto}
+      .project.tall img,.project img{height:clamp(250px,75vw,360px);min-height:0}
+      .project-caption{left:10px;right:10px;bottom:10px;padding:12px}
+      .project-caption strong{font-size:16px}
+      .project-caption span{font-size:8px}
+      .service-grid{grid-template-columns:minmax(0,1fr)}
+      .service{padding:25px 22px;min-height:0}
+      .about{grid-template-columns:minmax(0,1fr);gap:32px}
+      .about-image{height:clamp(260px,75vw,360px)}
+      .stats{gap:18px;justify-content:space-between;flex-wrap:wrap}
+      .stat strong{font-size:25px}
+      .contact{grid-template-columns:minmax(0,1fr);gap:28px}
+      form{grid-template-columns:minmax(0,1fr);padding:22px 17px;gap:16px}
+      .field,.field.full,.form-submit,.consent-row{grid-column:1}
+      .field label{font-size:11px}
+      .field input,.field select,.field textarea{font-size:16px;min-height:44px}
+      .form-submit{width:100%;min-height:48px}
+      .location-panel{grid-template-columns:minmax(0,1fr);gap:14px}
+      .location-info{padding:22px}
+      .map-frame{padding:14px;min-height:280px}
+      .map-frame iframe{height:280px}
+      .footer-columns{grid-template-columns:repeat(2,minmax(0,1fr));padding:34px 0;gap:26px 18px}
+      .footer-columns h3{font-size:13px;margin-bottom:12px}
+      .footer-columns a{font-size:12px;overflow-wrap:anywhere}
+      .footer-bottom{gap:14px;padding:20px 0}
+      .footer-bottom-links{gap:12px;font-size:11px}
+      .footer-brand{font-size:12px;letter-spacing:.1em}
+      .whatsapp-float{right:16px;bottom:16px;width:54px;height:54px}
+      .cookie-banner{bottom:10px;padding:17px;width:calc(100% - 20px);left:10px;right:10px}
+      .cookie-actions{width:100%}
+      .cookie-actions button{flex:1 1 auto;font-size:9px;padding:10px 9px}
+      .preferences-card{padding:22px}
+    }
+    @media(max-width:360px){
+      .wrap,.topbar{width:calc(100% - 28px)}
+      .brand{font-size:13px}
+      .footer-columns{grid-template-columns:minmax(0,1fr)}
+      .cookie-actions{flex-direction:column}
+      .cookie-actions button{width:100%}
+    }
+    @media(prefers-reduced-motion:reduce){
+      html{scroll-behavior:auto}
+      .hero-photo,.project img,.about-image,.service,.button,.whatsapp-float{transform:none!important}
+    }
+
+  </style>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div class="scroll-progress" id="scrollProgress"></div>
+  <header class="wrap topbar">
+    <a class="brand" href="#home">DK ASSOCIATES & INTERIOR<span>INTERIOR DESIGN STUDIO</span></a>
+    <nav id="siteNav"><a href="#work">Our work</a><a href="#services">Services</a><a href="#studio">The studio</a><a href="#contact">Contact</a></nav>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+  </header>
+
+  <main id="main-content">
+    <div class="wrap hero">
+      <div class="hero-content reveal">
+        <div class="eyebrow">Spaces with a sense of belonging</div>
+        <h1>Designed to live in. <em>Made to feel.</em></h1>
+        <p class="hero-copy">We create thoughtful interiors shaped around the way you live. Warm materials, quiet details and a little unexpected character make every space feel personal.</p>
+        <div class="hero-actions"><a class="button" href="#contact">Discuss your space <span>↗</span></a><a class="text-link" href="#work">Explore projects</a></div>
+      </div>
+      <div class="hero-visual reveal">
+        <img class="hero-photo" src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1500&q=88" alt="Warm contemporary living room with natural textures">
+        <div class="photo-note">A slower kind of beautiful.</div><div class="vertical-note">RESIDENTIAL · COMMERCIAL · BESPOKE</div>
+      </div>
+    </div>
+    <div class="wrap intro-strip"><span>Thoughtful by design</span><span>01 / Personal spaces</span><span>02 / Considered materials</span><span>03 / Timeless details</span></div>
+
+    <section id="work" class="wrap">
+      <div class="section-head reveal"><div><div class="eyebrow">Selected spaces</div><h2>Rooms that tell<br>your kind of story.</h2></div><p>Every project begins with listening. Here are a few ways that conversation can take shape.</p></div>
+      <div class="projects">
+        <article class="project tall reveal"><img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1300&q=88" alt="Elegant neutral living room interior"><div class="project-caption"><strong>The quiet residence</strong><span>Residential · Jalgaon</span></div></article>
+        <article class="project reveal"><img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1000&q=88" alt="Minimal dining area with warm wood finishes"><div class="project-caption"><strong>Sunday light</strong><span>Dining · Jalgaon</span></div></article>
+        <article class="project reveal"><img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=1000&q=88" alt="Modern bedroom with natural materials"><div class="project-caption"><strong>Soft mornings</strong><span>Bedroom · Jalgaon</span></div></article>
+      </div>
+    </section>
+
+    <section class="services" id="services">
+      <div class="wrap">
+        <div class="section-head reveal"><div><div class="eyebrow">What we do</div><h2>From first sketch<br>to final finishing.</h2></div><p>Whether it's one room or an entire property, we bring clarity and care to every stage.</p></div>
+        <div class="service-grid">
+          <article class="service reveal"><span class="num">01 /</span><h3>Residential interiors</h3><p>Homes that balance comfort, function and personality, from apartments to independent houses.</p></article>
+          <article class="service reveal"><span class="num">02 /</span><h3>Space planning</h3><p>Layouts that make the most of every corner, with a natural flow and a sense of openness.</p></article>
+          <article class="service reveal"><span class="num">03 /</span><h3>Styling & renovation</h3><p>Material palettes, lighting, furniture and finishing touches that bring the whole vision together.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap about" id="studio">
+      <img class="about-image reveal" src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1200&q=88" alt="Carefully styled interior with natural wood and soft light">
+      <div class="about-copy reveal"><div class="eyebrow">A little about the studio</div><h2>Good design should feel like you.</h2><p>At DK Associates & Interior, we believe a beautiful room is more than a collection of beautiful things. It should work with your routines, welcome your people and grow with you. Our process is collaborative, considered and grounded in the details that make a house yours.</p><p>From the first conversation to the final cushion, we keep the experience clear, thoughtful and personal.</p><div class="stats"><div class="stat"><strong>01:01</strong><span>Made around you</span></div><div class="stat"><strong>100%</strong><span>Thoughtful details</span></div><div class="stat"><strong>∞</strong><span>Ways to feel at home</span></div></div></div>
+    </section>
+
+    <div class="quote"><p>“The best spaces don't ask for attention. They make you want to stay a little longer.”</p><span>Our design philosophy</span></div>
+
+
+    <section class="wrap" id="visit">
+      <div class="section-head reveal"><div><div class="eyebrow">Find the studio</div><h2>Come say hello.</h2></div><p>Visit DK Associates & Interior in Ganesh Colony, Jalgaon. Please contact us before visiting to confirm availability.</p></div>
+      <div class="location-panel reveal">
+        <div class="location-info">
+          <div class="eyebrow">Our address</div>
+          <h3 style="font:500 27px var(--serif);margin:14px 0">DK Associates & Interior</h3>
+          <p>Above KTM Showroom, in front of Unity Chambers, Ganesh Colony, Jalgaon, Maharashtra 425001.</p>
+          <p><strong>Phone:</strong> <a href="tel:+917796511995">077965 11995</a><br><strong>Website:</strong> <a href="https://dkassociatesandinterior.com/bookings" target="_blank" rel="noopener noreferrer">dkassociatesandinterior.com</a></p>
+          <a class="button" href="https://maps.app.goo.gl/bKvq5HtyGv4gSTAK8" target="_blank" rel="noopener noreferrer">Open directions ↗</a>
+        </div>
+        <div class="map-frame" id="mapFrame">
+          <div class="map-placeholder">
+            <div class="eyebrow">Google Maps</div>
+            <p>Load the map from Google. This connects to a third-party service and may share technical information with Google.</p>
+            <button class="button" type="button" id="loadMap">Load interactive map</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap contact" id="contact">
+      <div class="contact-copy reveal"><div class="eyebrow">Let's make room for something good</div><h2>Have a space<br>in mind?</h2><p>Tell us a little about your project. We'll open WhatsApp with your details ready to send, so we can start a conversation.</p><div class="contact-detail"><span>Studio hours</span>Please contact us to confirm current studio hours.<span style="margin-top:18px">Visit our studio</span>Above KTM Showroom, in front of Unity Chambers, Ganesh Colony, Jalgaon, Maharashtra 425001<br><a href="https://maps.app.goo.gl/bKvq5HtyGv4gSTAK8" target="_blank" rel="noopener">Get directions ↗</a><br><a href="https://dkassociatesandinterior.com/bookings" target="_blank" rel="noopener">Visit our website ↗</a><br><a href="tel:+917796511995">077965 11995</a></div></div>
+      <form id="inquiryForm" class="reveal" novalidate>
+        <div id="formStatus" class="form-status full" role="status" aria-live="polite" tabindex="-1" hidden></div>
+        <div class="field"><label for="name">Your name *</label><input id="name" name="name" autocomplete="name" required></div>
+        <div class="field"><label for="phone">Phone number *</label><input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required></div>
+        <div class="field"><label for="project">Project type</label><select id="project" name="project"><option>Home interior</option><option>Living room</option><option>Bedroom</option><option>Kitchen</option><option>Office / commercial</option><option>Renovation</option><option>Other</option></select></div>
+        <div class="field"><label for="budget">Approx. budget</label><select id="budget" name="budget"><option>Not decided yet</option><option>Below ₹5 lakh</option><option>₹5–10 lakh</option><option>₹10–20 lakh</option><option>₹20–40 lakh</option><option>₹40 lakh+</option></select></div>
+        <div class="field full"><label for="location">Project location</label><input id="location" name="location" autocomplete="address-level2"></div>
+        <div class="field full"><label for="message">Tell us about your space</label><textarea id="message" name="message"></textarea></div>
+        <label class="consent-row"><input type="checkbox" id="privacyConsent" required><span>I agree that DK Associates & Interior may use the details I provide to respond to this inquiry. I have read the <a href="privacy-policy.html"><u>Privacy Policy</u></a>. *</span></label>
+        <label class="consent-row"><input type="checkbox" id="marketingConsent"><span>I'd also like to receive occasional updates and design news. (Optional)</span></label>
+        <button class="button form-submit" type="submit">Send inquiry on WhatsApp ↗</button>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="back-top" href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">Back to top ↑</a>
+    <div class="wrap footer-columns">
+      <div><h3>About DK Associates</h3><a href="index.html#studio">About Us</a><a href="index.html#studio">Our Studio</a><a href="index.html#work">Our Projects</a><a href="index.html#contact">Contact Us</a></div>
+      <div><h3>Our Services</h3><a href="index.html#services">Home Interiors</a><a href="index.html#services">Office & Commercial Interiors</a><a href="index.html#services">Renovation</a><a href="index.html#services">Design Consultation</a></div>
+      <div><h3>Legal & Policies</h3><a href="privacy-policy.html">Privacy Policy</a><a href="terms-conditions.html">Terms & Conditions</a><a href="cookie-policy.html">Cookie Policy</a><a href="refund-policy.html">Refund Policy</a><a href="data-deletion-policy.html">Data Deletion Policy</a></div>
+      <div><h3>Contact & Support</h3><a href="https://wa.me/917796511995" target="_blank" rel="noopener noreferrer">WhatsApp</a><a href="tel:+917796511995">Call 077965 11995</a><a href="index.html#visit">Our Location</a><a href="https://maps.app.goo.gl/bKvq5HtyGv4gSTAK8" target="_blank" rel="noopener noreferrer">Google Maps ↗</a><a href="https://dkassociatesandinterior.com/bookings" target="_blank" rel="noopener noreferrer">Official Website ↗</a></div>
+    </div>
+    <div class="wrap footer-bottom">
+      <a class="footer-brand" href="index.html" aria-label="DK Associates & Interior home">DK ASSOCIATES & INTERIOR</a>
+      <div class="footer-bottom-links"><a href="privacy-policy.html">Privacy</a><a href="terms-conditions.html">Terms</a><a href="cookie-policy.html">Cookies</a><a href="refund-policy.html">Refunds</a><a href="data-deletion-policy.html">Data deletion</a><button class="cookie-settings" id="openCookieSettings" type="button">Cookie settings</button></div>
+      <span>© <span id="year"></span> DK Associates & Interior · Jalgaon, India</span>
+    </div>
+  </footer>
+
+
+  <a class="whatsapp-float" id="floatingWhatsApp" href="#" aria-label="Chat with us on WhatsApp" title="Chat on WhatsApp">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16.04 3C8.87 3 3.04 8.79 3.04 15.92c0 2.28.6 4.5 1.75 6.46L3 29l6.8-1.77a13.1 13.1 0 0 0 6.23 1.57h.01c7.17 0 13-5.8 13-12.93 0-3.46-1.36-6.72-3.82-9.17A12.9 12.9 0 0 0 16.04 3zm0 23.6h-.01a10.8 10.8 0 0 1-5.5-1.5l-.4-.24-4.03 1.05 1.08-3.9-.26-.4a10.65 10.65 0 0 1-1.64-5.69c0-5.9 4.83-10.7 10.77-10.7 2.87 0 5.57 1.12 7.6 3.14a10.6 10.6 0 0 1 3.15 7.56c0 5.9-4.83 10.7-10.76 10.7zm5.9-8.02c-.32-.16-1.9-.93-2.2-1.03-.3-.11-.52-.16-.74.16-.22.32-.84 1.03-1.03 1.24-.19.22-.38.24-.7.08-.33-.16-1.38-.5-2.63-1.6-.97-.86-1.62-1.92-1.81-2.24-.19-.32-.02-.5.14-.66.14-.14.32-.38.48-.57.16-.19.22-.32.32-.54.11-.21.06-.4-.03-.56-.08-.16-.73-1.75-1-2.4-.26-.62-.53-.54-.73-.55h-.62c-.22 0-.57.08-.87.4-.3.32-1.14 1.1-1.14 2.68 0 1.59 1.17 3.12 1.33 3.34.16.21 2.3 3.5 5.58 4.9.78.34 1.39.54 1.86.69.78.25 1.49.21 2.05.13.63-.1 1.9-.78 2.17-1.53.27-.76.27-1.4.19-1.53-.08-.14-.3-.22-.62-.38z"/></svg>
+  </a>
+
+
+  <aside class="cookie-banner" id="cookieBanner" aria-label="Cookie consent" aria-live="polite">
+    <div><strong>You're in control of cookies.</strong><p>We use essential storage for site functionality. Optional analytics are off unless you choose to allow them. See our <a href="#cookie-policy"><u>Cookie Policy</u></a>.</p></div>
+    <div class="cookie-actions"><button type="button" id="necessaryOnly">Necessary only</button><button type="button" id="customizeCookies">Preferences</button><button type="button" class="accept" id="acceptCookies">Accept optional</button></div>
+  </aside>
+  <div class="cookie-preferences" id="cookiePreferences" role="dialog" aria-modal="true" aria-labelledby="cookieTitle">
+    <div class="preferences-card">
+      <h3 id="cookieTitle">Cookie preferences</h3>
+      <p>Essential storage is always on. Optional analytics are currently not connected on this website template.</p>
+      <div class="pref-line"><span>Essential storage (always active)</span><input type="checkbox" checked disabled aria-label="Essential storage always active"></div>
+      <div class="pref-line"><label for="analyticsChoice">Optional analytics</label><input type="checkbox" id="analyticsChoice"></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px"><button class="button" type="button" id="saveCookiePreferences">Save choices</button><button type="button" class="cookie-settings" id="closeCookiePreferences">Close</button></div>
+    </div>
+  </div>
+
+  <script>
+    // IMPORTANT: Replace this with your WhatsApp number, including country code, without + or spaces.
+    const WHATSAPP_NUMBER = "917796511995";
+
+    function openWhatsApp(message){
+      const url = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(message);
+      window.open(url, "_blank", "noopener,noreferrer");
+    }
+    const inquiryForm = document.getElementById("inquiryForm");
+    const formStatus = document.getElementById("formStatus");
+    function showFormStatus(message, type){
+      formStatus.textContent = message;
+      formStatus.className = "form-status full " + type;
+      formStatus.hidden = false;
+      formStatus.focus();
+    }
+    inquiryForm.addEventListener("submit", function(event){
+      event.preventDefault();
+      formStatus.hidden = true;
+      if(!inquiryForm.checkValidity()){
+        inquiryForm.reportValidity();
+        showFormStatus("Please complete the required fields and accept the privacy consent before continuing.", "error");
+        return;
+      }
+      const phone = String(inquiryForm.elements.phone.value || "").replace(/[^\d+]/g, "");
+      if(phone.replace(/\D/g, "").length < 10){
+        showFormStatus("Please enter a valid phone number with at least 10 digits.", "error");
+        inquiryForm.elements.phone.focus();
+        return;
+      }
+      const data = new FormData(inquiryForm);
+      const message = [
+        "Hello DK Associates & Interior! I'd like to make an interior design inquiry.",
+        "",
+        "Name: " + data.get("name"),
+        "Phone: " + data.get("phone"),
+        "Project type: " + data.get("project"),
+        "Approx. budget: " + data.get("budget"),
+        "Project location: " + (data.get("location") || "Not provided"),
+        "Project details: " + (data.get("message") || "Not provided"),
+        "Privacy consent: Yes",
+        "Optional updates consent: " + (document.getElementById("marketingConsent").checked ? "Yes" : "No")
+      ].join("\n");
+      const url = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(message);
+      const whatsappWindow = window.open(url, "_blank", "noopener,noreferrer");
+      if(whatsappWindow){
+        showFormStatus("Your inquiry is ready in WhatsApp. Please review the message there and press Send to contact DK Associates & Interior.", "success");
+      } else {
+        showFormStatus("Your browser blocked the WhatsApp window. Please allow pop-ups for this site or use the WhatsApp button to contact us.", "error");
+      }
+    });
+    document.getElementById("floatingWhatsApp").addEventListener("click", function(event){
+      event.preventDefault();
+      openWhatsApp("Hello! I'd like to know more about your interior design services.");
+    });
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+
+    // Cookie preferences: optional analytics remain disabled until a provider is configured and consent is granted.
+    const COOKIE_KEY = "dkai_cookie_consent_v1";
+    const cookieBanner = document.getElementById("cookieBanner");
+    const cookiePreferences = document.getElementById("cookiePreferences");
+    const analyticsChoice = document.getElementById("analyticsChoice");
+    function readCookieChoice(){
+      try { return JSON.parse(localStorage.getItem(COOKIE_KEY) || "null"); } catch(e) { return null; }
+    }
+    function showCookieBannerIfNeeded(){
+      if(!readCookieChoice()) cookieBanner.classList.add("show");
+    }
+    function saveCookieChoice(analytics){
+      const choice = {essential:true, analytics:!!analytics, savedAt:new Date().toISOString()};
+      try { localStorage.setItem(COOKIE_KEY, JSON.stringify(choice)); } catch(e) {}
+      cookieBanner.classList.remove("show");
+      cookiePreferences.classList.remove("show");
+      // No analytics vendor is installed in this template. Do not load analytics without a configured provider.
+    }
+    document.getElementById("necessaryOnly").addEventListener("click", () => saveCookieChoice(false));
+    document.getElementById("acceptCookies").addEventListener("click", () => saveCookieChoice(true));
+    document.getElementById("customizeCookies").addEventListener("click", () => {
+      const current = readCookieChoice();
+      analyticsChoice.checked = !!(current && current.analytics);
+      cookiePreferences.classList.add("show");
+      document.getElementById("closeCookiePreferences").focus();
+    });
+    document.getElementById("openCookieSettings").addEventListener("click", () => {
+      const current = readCookieChoice();
+      analyticsChoice.checked = !!(current && current.analytics);
+      cookiePreferences.classList.add("show");
+      document.getElementById("closeCookiePreferences").focus();
+    });
+    document.getElementById("saveCookiePreferences").addEventListener("click", () => saveCookieChoice(analyticsChoice.checked));
+    document.getElementById("closeCookiePreferences").addEventListener("click", () => cookiePreferences.classList.remove("show"));
+    cookiePreferences.addEventListener("click", event => {
+      if(event.target === cookiePreferences) cookiePreferences.classList.remove("show");
+    });
+    showCookieBannerIfNeeded();
+
+    // Load the Google Maps embed only after the visitor clicks.
+    document.getElementById("loadMap").addEventListener("click", () => {
+      const frame = document.createElement("iframe");
+      frame.title = "Google Maps location for DK Associates & Interior, Ganesh Colony, Jalgaon";
+      frame.loading = "lazy";
+      frame.referrerPolicy = "no-referrer-when-downgrade";
+      frame.src = "https://www.google.com/maps?q=DK+Associates+and+Interior,+Above+KTM+Showroom,+Ganesh+Colony,+Jalgaon,+Maharashtra+425001&output=embed";
+      const container = document.getElementById("mapFrame");
+      container.replaceChildren(frame);
+    });
+
+    // Interactive header: sticky shadow, scroll progress, mobile menu and active section.
+    const header = document.querySelector(".topbar");
+    const progress = document.getElementById("scrollProgress");
+    const menuToggle = document.getElementById("menuToggle");
+    const siteNav = document.getElementById("siteNav");
+    const navLinks = [...document.querySelectorAll("#siteNav a")];
+
+    function updateHeaderOnScroll(){
+      const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+      const progressValue = scrollable > 0 ? (window.scrollY / scrollable) * 100 : 0;
+      progress.style.width = progressValue + "%";
+      header.classList.toggle("scrolled", window.scrollY > 12);
+    }
+    window.addEventListener("scroll", updateHeaderOnScroll, {passive:true});
+    updateHeaderOnScroll();
+
+    menuToggle.addEventListener("click", () => {
+      const isOpen = siteNav.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+      menuToggle.setAttribute("aria-label", isOpen ? "Close navigation" : "Open navigation");
+      menuToggle.textContent = isOpen ? "×" : "☰";
+    });
+    navLinks.forEach(link => link.addEventListener("click", () => {
+      siteNav.classList.remove("open");
+      menuToggle.setAttribute("aria-expanded", "false");
+      menuToggle.setAttribute("aria-label", "Open navigation");
+      menuToggle.textContent = "☰";
+    }));
+
+    const observedSections = ["work","services","studio","contact"]
+      .map(id => document.getElementById(id)).filter(Boolean);
+    const sectionObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting){
+          navLinks.forEach(link => link.classList.toggle("active", link.getAttribute("href") === "#" + entry.target.id));
+        }
+      });
+    }, {rootMargin:"-35% 0px -55% 0px"});
+    observedSections.forEach(section => sectionObserver.observe(section));
+
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting){entry.target.classList.add("visible");observer.unobserve(entry.target);}
+      });
+    }, {threshold:.12});
+    document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
